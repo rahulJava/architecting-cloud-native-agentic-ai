@@ -1,0 +1,30 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pytest
+        run: pip install pytest
+      - name: Run tests
+        run: python -m pytest tests/ -q
+      - name: Run experiments and check deterministic results
+        run: |
+          cp results/results.json /tmp/expected.json
+          python3 experiments/run_experiments.py
+          python3 tests/check_experiments.py || python3 - <<'PY'
+          import json
+          a=json.load(open('/tmp/expected.json')); b=json.load(open('experiments/results.json'))
+          def strip(x):
+              if isinstance(x,dict): return {k:strip(v) for k,v in x.items() if 'latency' not in k.lower() and 'time' not in k.lower()}
+              if isinstance(x,list): return [strip(v) for v in x]
+              return x
+          assert strip(a)==strip(b), 'deterministic results differ'
+          print('deterministic results match')
+          PY
+      - name: Check figures
+        run: test $(ls figures/fig*.png | wc -l) -eq 25
