@@ -1,0 +1,20 @@
+{
+  "audit_id": "uuid",
+  "timestamp_utc": "2027-01-15T18:04:31Z",
+  "trace_id": "distributed-trace-id",
+  "principal": {"subject_hash": "sha256:...", "tenant_id": "tenant-123",
+                "groups": ["incident-responders"], "clearance": "internal"},
+  "request": {"question_hash": "sha256:...", "collection": "runbooks"},
+  "policy": {"version": "policy-2027-01-10", "decision": "allow",
+             "constraints_hash": "sha256:..."},
+  "retrieval": {"index_version": "emb-v14/chunk-v6",
+                "passages": [{"doc_id": "rb-441", "chunk_id": "rb-441#3",
+                              "doc_version": 7, "score": 0.81}],
+                "injection_flags": []},
+  "generation": {"model": "model-id-and-version", "prompt_version": "p-22",
+                 "answer_hash": "sha256:...",
+                 "citations": ["rb-441#3"]},
+  "tools": [{"name": "create_ticket", "decision": "approved",
+             "arguments_hash": "sha256:..."}],
+  "outcome": {"status": "answered", "refusal_reason": null}
+}
