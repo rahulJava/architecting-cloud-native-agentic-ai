@@ -1,0 +1,150 @@
+{
+  "experiment_a_retrieval": {
+    "corpus_docs": 300,
+    "queries": 100,
+    "seed": 42,
+    "note": "Synthetic topic corpus; TF-IDF cosine is a transparent vector baseline, not a neural embedding.",
+    "results": {
+      "bm25": {
+        "recall_at_5_normalized": 0.872,
+        "precision_at_5": 0.872,
+        "mean_ms_per_query_local": 0.719
+      },
+      "tfidf_vector": {
+        "recall_at_5_normalized": 0.976,
+        "precision_at_5": 0.976,
+        "mean_ms_per_query_local": 0.178
+      },
+      "hybrid_rrf": {
+        "recall_at_5_normalized": 0.932,
+        "precision_at_5": 0.932,
+        "mean_ms_per_query_local": 0.913
+      }
+    }
+  },
+  "experiment_b_recovery": {
+    "naive_retry": {
+      "trials": 1000,
+      "duplicate_actions": 336,
+      "unresolved": 0,
+      "mean_steps": 1.336
+    },
+    "claim_first_reconcile": {
+      "trials": 1000,
+      "duplicate_actions": 0,
+      "unresolved": 0,
+      "mean_steps": 1.672
+    },
+    "claim_first_no_downstream_check": {
+      "trials": 1000,
+      "duplicate_actions": 0,
+      "unresolved": 336,
+      "mean_steps": 1.336
+    },
+    "assumptions": "Confirmation lost in 30% of trials (seed 7); claim-first reconcile can query downstream by operation ID."
+  },
+  "experiment_c_routing": {
+    "always_large": {
+      "tasks": 1000,
+      "success_rate": 0.954,
+      "mean_latency_s": 9.17,
+      "cost_per_success_usd": 0.0961,
+      "total_cost_usd": 91.68
+    },
+    "always_small": {
+      "tasks": 1000,
+      "success_rate": 0.85,
+      "mean_latency_s": 2.29,
+      "cost_per_success_usd": 0.0135,
+      "total_cost_usd": 11.46
+    },
+    "routed_with_escalation": {
+      "tasks": 1000,
+      "success_rate": 0.968,
+      "mean_latency_s": 5.56,
+      "cost_per_success_usd": 0.0506,
+      "total_cost_usd": 49.0
+    },
+    "assumptions": "Simulation only: 70/30 easy/hard, classifier 85% correct, success/latency/cost table in script. Not a live-model benchmark."
+  },
+  "experiment_d_sentinel_vs_deterministic": {
+    "deterministic_workflow": {
+      "incidents": 1000,
+      "verified_useful_evidence_rate": 0.668,
+      "mean_minutes_to_useful_evidence": 8.25,
+      "total_cost_usd": 25.0,
+      "cost_per_success_usd": 0.0374,
+      "human_corrections": 226,
+      "duplicate_actions": 0,
+      "by_category": {
+        "missing_evidence": {
+          "n": 150,
+          "success_rate": 0.42,
+          "corrections": 81
+        },
+        "known_pattern": {
+          "n": 500,
+          "success_rate": 0.952,
+          "corrections": 15
+        },
+        "novel_combination": {
+          "n": 250,
+          "success_rate": 0.32,
+          "corrections": 98
+        },
+        "misleading_signal": {
+          "n": 100,
+          "success_rate": 0.49,
+          "corrections": 32
+        }
+      }
+    },
+    "sentinel_agent": {
+      "incidents": 1000,
+      "verified_useful_evidence_rate": 0.835,
+      "mean_minutes_to_useful_evidence": 7.8,
+      "total_cost_usd": 222.0,
+      "cost_per_success_usd": 0.2659,
+      "human_corrections": 141,
+      "duplicate_actions": 0,
+      "by_category": {
+        "missing_evidence": {
+          "n": 150,
+          "success_rate": 0.687,
+          "corrections": 41
+        },
+        "known_pattern": {
+          "n": 500,
+          "success_rate": 0.946,
+          "corrections": 30
+        },
+        "novel_combination": {
+          "n": 250,
+          "success_rate": 0.776,
+          "corrections": 49
+        },
+        "misleading_signal": {
+          "n": 100,
+          "success_rate": 0.65,
+          "corrections": 21
+        }
+      }
+    },
+    "assumptions": "Synthetic identical incidents: 500 known, 250 novel, 150 missing-evidence, 100 misleading; success/time/cost/correction parameters are assumptions in the script; both systems use claim-first idempotency. Not a live-model benchmark."
+  },
+  "experiment_e_hybrid_routing": {
+    "incidents": 1000,
+    "verified_useful_evidence_rate": 0.804,
+    "mean_minutes_to_useful_evidence": 7.14,
+    "total_cost_usd": 131.08,
+    "cost_per_success_usd": 0.163,
+    "human_corrections": 139,
+    "duplicate_actions": 0,
+    "routed_to": {
+      "deterministic_workflow": 530,
+      "sentinel_agent": 470
+    },
+    "misrouted": 138,
+    "assumptions": "Hybrid routing on the identical Experiment D incidents and parameters; triage classifier recognizes known patterns 90% and not-known categories 85%; misrouted incidents keep the receiving system's parameters. Simulation only."
+  }
+}

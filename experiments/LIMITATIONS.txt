@@ -1,0 +1,1 @@
+Illustrative code, not production-ready. Experiments are synthetic simulations with stated assumptions; see README.md.
