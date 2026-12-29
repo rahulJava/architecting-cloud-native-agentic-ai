@@ -8,10 +8,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install pytest
-        run: pip install pytest
       - name: Run tests
-        run: python -m pytest tests/ -q
+        run: |
+          python3 tests/test_claim_store.py
+          python3 tests/test_ch12_aggregation.py
+          python3 tests/test_ch12_operation_ids.py
       - name: Run experiments and check deterministic results
         run: |
           cp results/results.json /tmp/expected.json
